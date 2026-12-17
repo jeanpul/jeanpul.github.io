@@ -1,0 +1,55 @@
+---
+import Base from "../layouts/Base.astro";
+import Captures from "../components/Captures.astro";
+import { lireProjets } from "../projets";
+
+const projets = await lireProjets();
+const numero = (rang: number) => String(rang + 1).padStart(2, "0");
+---
+
+<Base>
+  <header class="ouverture">
+    <p class="surtitre">Portfolio</p>
+    <h1>Projets logiciels</h1>
+    <p class="chapeau">
+      Des logiciels réalisés chez Codeffekt. Chaque page dit ce que fait le projet, ce que
+      j'y ai fait, quand et avec quelles techniques.
+    </p>
+  </header>
+
+  {
+    projets.length === 0 ? (
+      <p>Les pages des projets sont en cours d'écriture.</p>
+    ) : (
+      <ol class="projets">
+        {projets.map((projet, rang) => (
+          <li class="projet">
+            <Captures
+              captures={projet.data.captures}
+              sizes="(max-width: 52rem) 92vw, 38rem"
+              prioritaire={rang === 0}
+            />
+            <div>
+              <p class="numero">
+                <b>{numero(rang)}</b> · {projet.data.periode}
+              </p>
+              <h2>
+                <a href={`/projets/${projet.id}/`}>{projet.data.titre}</a>
+              </h2>
+              <p class="resume">{projet.data.resume}</p>
+              <ul class="etiquettes" aria-label="Techniques">
+                {projet.data.techniques.map((technique) => (
+                  <li>{technique}</li>
+                ))}
+              </ul>
+              <p class="suite" aria-hidden="true">
+                Lire le projet →
+                {projet.data.brouillon && <span class="marque">Brouillon</span>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+</Base>

@@ -1,0 +1,64 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/jetons.css";
+import "../styles/site.css";
+import { site } from "../site";
+
+interface Props {
+  titre?: string;
+  description?: string;
+  /** Adresse de l'image montrée quand le lien de la page est partagé. */
+  image?: string;
+}
+
+const { titre, description = site.description, image } = Astro.props;
+const titrePage = titre ? `${titre} — ${site.nom}` : site.titre;
+const adresse = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titrePage}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={adresse} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={site.nom} />
+    <meta property="og:title" content={titre ?? site.titre} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={adresse} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
+  </head>
+  <body>
+    <header class="entete">
+      <div class="page">
+        <a class="nom" href="/">{site.nom}<span>.</span></a>
+        <nav aria-label="Liens">
+          <a href="/">Projets</a>
+          <a href={site.linkedin}>LinkedIn ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="page">
+        <slot />
+      </div>
+    </main>
+    <footer class="pied">
+      <div class="page">
+        <p>{site.nom}</p>
+        <p>
+          Les projets réalisés pour des clients sont décrits sans code ni donnée confidentielle
+          du client.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

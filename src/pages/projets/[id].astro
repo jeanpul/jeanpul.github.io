@@ -1,0 +1,128 @@
+---
+import { render } from "astro:content";
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Captures from "../../components/Captures.astro";
+import { lireProjets } from "../../projets";
+
+export async function getStaticPaths() {
+  const projets = await lireProjets();
+  return projets.map((projet, rang) => ({
+    params: { id: projet.id },
+    props: { projet, precedent: projets[rang - 1], suivant: projets[rang + 1] },
+  }));
+}
+
+const { projet, precedent, suivant } = Astro.props;
+const { Content } = await render(projet);
+const { titre, resume, periode, role, pour, techniques, lien, client, captures, chiffres, brouillon } =
+  projet.data;
+
+// L'image montrée quand le lien de la page est partagé : la première capture.
+const partage = captures[0]
+  ? (await getImage({ src: captures[0].image, width: 1200, format: "jpg" })).src
+  : undefined;
+---
+
+<Base titre={titre} description={resume} image={partage}>
+  <article>
+    <a class="retour" href="/">← Tous les projets</a>
+
+    <header class="ouverture ouverture--projet">
+      <p class="surtitre">
+        {periode}{client && " · Projet client"}
+      </p>
+      <h1>{titre}</h1>
+      <p class="chapeau">{resume}</p>
+      {brouillon && <p><span class="marque">Brouillon : hors du site publié</span></p>}
+    </header>
+
+    {
+      captures.length > 0 && (
+        <figure style="margin: 0">
+          <Captures captures={captures} sizes="(max-width: 72rem) 92vw, 64rem" prioritaire />
+          <figcaption class="legende" aria-hidden="true">
+            {captures.map(({ alt }) => <span>{alt}</span>)}
+          </figcaption>
+        </figure>
+      )
+    }
+
+    {
+      chiffres.length > 0 && (
+        <ul class="chiffres" aria-label="Résultats">
+          {chiffres.map(({ valeur, libelle }) => (
+            <li>
+              <span class="valeur">{valeur}</span>
+              <span class="libelle">{libelle}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="corps">
+      <div class="texte">
+        <Content />
+        {
+          client && (
+            <p class="note">
+              Projet réalisé pour un client : cette page n'en montre ni le code ni les données
+              confidentielles. Ses captures d'écran sont celles que Codeffekt a déjà publiées.
+            </p>
+          )
+        }
+      </div>
+
+      <dl class="fiche">
+        <dt>Période</dt>
+        <dd>{periode}</dd>
+        <dt>Mon rôle</dt>
+        <dd>{role}</dd>
+        {
+          pour && (
+            <>
+              <dt>Cadre</dt>
+              <dd>{pour}</dd>
+            </>
+          )
+        }
+        <dt>Techniques</dt>
+        <dd>
+          <ul class="etiquettes">
+            {techniques.map((technique) => <li>{technique}</li>)}
+          </ul>
+        </dd>
+        {
+          lien && (
+            <>
+              <dt>Lien public</dt>
+              <dd>
+                <a href={lien}>{new URL(lien).hostname.replace(/^www\./, "")} ↗</a>
+              </dd>
+            </>
+          )
+        }
+      </dl>
+    </div>
+
+    <nav class="voisins" aria-label="Autres projets">
+      {
+        precedent && (
+          <a href={`/projets/${precedent.id}/`}>
+            <span class="sens">← Projet précédent</span>
+            <span class="titre">{precedent.data.titre}</span>
+          </a>
+        )
+      }
+      {
+        suivant && (
+          <a class="suivant" href={`/projets/${suivant.id}/`}>
+            <span class="sens">Projet suivant →</span>
+            <span class="titre">{suivant.data.titre}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+</Base>

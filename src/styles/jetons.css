@@ -1,0 +1,83 @@
+/* Les jetons du site : couleurs, polices, tailles, espaces, rayons, ombres.
+   Les composants de site.css n'emploient que ces variables. */
+:root {
+  color-scheme: light dark;
+
+  /* Couleurs. Le bleu marine et l'orange sont ceux des CV. */
+  --papier: #faf7f2;
+  --surface: #ffffff;
+  --panneau: #f0ebe1;
+  --encre: #1b2a4a;
+  --texte: #2b3242;
+  --discret: #626a78;
+  --filet: #e2dbcd;
+  --accent: #b05a00;
+  --accent-vif: #e08214;
+  --accent-fond: #fbecd6;
+
+  /* Schémas repris de codeffekt.com : traits, barres et ocres propres aux dessins. */
+  --schema-ocre: var(--accent-vif);
+  --schema-ocre-moyen: #c97a12;
+  --schema-ocre-doux: #fbdfb4;
+  --schema-trait: #d8d2c6;
+  --schema-trait-fort: #b8b2a6;
+  --schema-barre: #ece6da;
+
+  /* Polices, servies par le site lui-même. */
+  --police-titre: "Newsreader Variable", Georgia, "Times New Roman", serif;
+  --police-texte: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --police-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Tailles de texte. */
+  --t-xs: 0.76rem;
+  --t-s: 0.88rem;
+  --t-m: 1rem;
+  --t-l: 1.18rem;
+  --t-xl: 1.55rem;
+  --t-2xl: clamp(1.9rem, 1.4rem + 2vw, 2.6rem);
+  --t-3xl: clamp(2.5rem, 1.6rem + 4.2vw, 4.4rem);
+
+  /* Espaces. */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+  --e-8: 4.5rem;
+  --e-9: 7rem;
+
+  /* Largeurs. */
+  --l-page: 70rem;
+  --l-texte: 40rem;
+
+  /* Rayons et ombres. */
+  --r-s: 6px;
+  --r-m: 12px;
+  --r-l: 22px;
+  --ombre-1: 0 1px 2px rgb(27 42 74 / 0.06), 0 4px 14px rgb(27 42 74 / 0.07);
+  --ombre-2: 0 2px 4px rgb(27 42 74 / 0.08), 0 18px 40px rgb(27 42 74 / 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papier: #0f131c;
+    --surface: #171c28;
+    --panneau: #1b2130;
+    --encre: #f1f3f8;
+    --texte: #d3d8e2;
+    --discret: #98a1b1;
+    --filet: #2a3142;
+    --accent: #f0a850;
+    --accent-vif: #f0a850;
+    --accent-fond: #33260f;
+    --schema-ocre-moyen: #d98f2e;
+    --schema-ocre-doux: #5a3f16;
+    --schema-trait: #3a4256;
+    --schema-trait-fort: #5d6680;
+    --schema-barre: #283044;
+    --ombre-1: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 14px rgb(0 0 0 / 0.3);
+    --ombre-2: 0 2px 4px rgb(0 0 0 / 0.35), 0 18px 40px rgb(0 0 0 / 0.45);
+  }
+}
